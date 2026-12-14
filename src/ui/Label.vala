@@ -202,6 +202,9 @@ namespace Ev3devKit.Ui {
             unowned SList<string> lines = get_lines_for_width (content_bounds.width);
             int y = 0;
             switch (text_vertical_align) {
+            case TextVAlign.BASELINE:
+                y = content_bounds.y2 - (font.height - font.baseline);
+                break;
             case TextVAlign.TOP:
                 y = content_bounds.y1;
                 break;
